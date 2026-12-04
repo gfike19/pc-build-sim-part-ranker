@@ -7,11 +7,13 @@ from .extensions import db, migrate
 def create_app():
     app = Flask(__name__)
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://myuser:your_strong_password@localhost:5432/pc-build-part-ranker"
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
 
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
         "pool_pre_ping": True,
     }
+
+    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
     db.init_app(app)
     migrate.init_app(app, db)
