@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.services import stash_service
 
 main_bp = Blueprint("main", __name__)
@@ -11,7 +11,10 @@ def index():
         
         if action == "create-stash":
             stashName = request.form["stashName"]
-            stash_service.create_new_stash(stashName)
+            try:
+                stash_service.create_new_stash(stashName)
+            except ValueError:
+                flash("Stash name cannot be blank")
             return redirect(url_for("main.index"))
         
         elif action == "delete-stash":

@@ -50,3 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 2026-12-4
 ### Added
 1. FT007: added files for remote deployment and updated files to keep local deployment
+
+## 2026-12-14
+### Changed
+1. FT006: editted main.py, base and index html to flash erorr messages, added error handling for empty stash name

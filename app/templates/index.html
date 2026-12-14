@@ -20,7 +20,7 @@
     <tbody>
         {% for stash in stashes %}
         <tr>
-            <td><input type="radio" name="stash_id" id="stash_{{ stash.id }}" value="{{ stash.id }}" required></td>
+            <td><input type="radio" name="stash_id" id="stash_{{ stash.id }}" value="{{ stash.id }}"></td>
             <td>{{ stash.id }}</td>
             <td>{{ stash.stashName }}</td>
         </tr>
