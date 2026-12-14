@@ -42,8 +42,10 @@ def viewEditStash(stash_id):
     gpus = [part for part in non_stashed_parts if part.gpu]
     cpus = [part for part in non_stashed_parts if part.cpu]
     stashed_parts = stash_service.get_all_parts_by_stash(stash_id=stash_id)
+    # stash_name = stash_service.get_stash_by_id(stash_id).stashName
+    stash_name = "test"
     if request.method == "GET":
-        return render_template("view-edit-stash.html", cpus=cpus, gpus=gpus, stashed_parts=stashed_parts)
+        return render_template("view-edit-stash.html", cpus=cpus, gpus=gpus, stashed_parts=stashed_parts, stash_name=stash_name)
     if request.method == "POST":
         gpus = request.form.getlist("gpu_id", type=int)
         cpus = request.form.getlist("cpu_id", type=int)

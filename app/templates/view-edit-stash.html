@@ -1,13 +1,40 @@
 {% extends "base.html" %}
 
 {% block content %}
-{% for part in stashed_parts %}
+<!-- {% for part in stashed_parts %}
 <ul>
     <li>{{ part.partName }}</li>
 </ul>
-{% endfor %}
+{% endfor %} -->
 
 <form method="POST">
+
+<button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#current-stash" aria-expanded="current-stash" aria-controls="current-stash">
+    <span class="fs-2">{{ stashName }}</span>
+</button>
+
+<div class="collapse" id="current-stash">
+    <div class="card card-body">
+        <table>
+            <tbody>
+                {% for part in stashed_parts %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="stashed_part_id" id="stashed_part_id" value="{{ part.id }}">
+                    </td>
+                    <td>{{ part.partName }}</td>
+                    <td>{{ part.partScore}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#cpus" aria-expanded="false" aria-controls="cpus">
+    <span class="fs-2">CPUs</span>
+</button>
+
 <button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#gpus" aria-expanded="false" aria-controls="gpus">
     <span class="fs-2">GPUs</span>
 </button>
