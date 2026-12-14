@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.services import stash_service
+from werkzeug.routing import BuildError
 
 main_bp = Blueprint("main", __name__)
 
@@ -25,7 +26,11 @@ def index():
         elif action =="view-edit-stash":
             stash_id = request.form.get("stash_id", type=int)
             # main.viewEditStash is function, not route
-            return redirect(url_for("main.viewEditStash", stash_id=stash_id))
+            try:
+                return redirect(url_for("main.viewEditStash", stash_id=stash_id))
+            except BuildError:
+                flash("No stash selected")
+                return redirect(url_for("main.index"))
     
     if request.method == "GET":
         stashes = stash_service.get_all_Stashes()

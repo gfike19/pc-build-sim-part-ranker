@@ -54,3 +54,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 2026-12-14
 ### Changed
 1. FT006: editted main.py, base and index html to flash erorr messages, added error handling for empty stash name
+1. FT006: added padding to base.html, added error handling and eorr display via flash to selecting a stash to edit and/or delete, removed required aspect
