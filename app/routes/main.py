@@ -42,13 +42,24 @@ def viewEditStash(stash_id):
     gpus = [part for part in non_stashed_parts if part.gpu]
     cpus = [part for part in non_stashed_parts if part.cpu]
     stashed_parts = stash_service.get_all_parts_by_stash(stash_id=stash_id)
-    # stash_name = stash_service.get_stash_by_id(stash_id).stashName
-    stash_name = "test"
+    stash_name = stash_service.get_stash_by_id(stash_id).stashName
+    
     if request.method == "GET":
         return render_template("view-edit-stash.html", cpus=cpus, gpus=gpus, stashed_parts=stashed_parts, stash_name=stash_name)
+    
+    # TODO having issue redirecting back to page with flash and also having issue with action
     if request.method == "POST":
+        action = request.form.get("action")
+        current_stashed_parts = request.form.getlist("stashed_part_id", type=int)
         gpus = request.form.getlist("gpu_id", type=int)
         cpus = request.form.getlist("cpu_id", type=int)
-        part_ids = gpus + cpus
-        stash_service.add_parts(stash_id=stash_id, part_ids=part_ids)
-        return redirect(url_for("main.viewEditStash", stash_id=stash_id))
+        if (action != ""):
+            flash("No parts selected") 
+            # and (len(gpus) == 0 or len(cpus) == 0 or len(current_stashed_parts) == 0
+            print("action:", action, "\n", "gpus select:", len(gpus),"\ncpus selected: ", len(cpus), "\ncurrent parts selected:", len(current_stashed_parts))
+            return render_template("view-edit-stash.html", cpus=cpus, gpus=gpus, stashed_parts=stashed_parts, stash_name=stash_name)
+        else:
+            return redirect(url_for("main.index"))
+        # part_ids = gpus + cpus
+        # stash_service.add_parts(stash_id=stash_id, part_ids=part_ids)
+        # return redirect(url_for("main.viewEditStash", stash_id=stash_id))

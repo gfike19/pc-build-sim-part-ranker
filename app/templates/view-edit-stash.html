@@ -10,7 +10,7 @@
 <form method="POST">
 
 <button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#current-stash" aria-expanded="current-stash" aria-controls="current-stash">
-    <span class="fs-2">{{ stashName }}</span>
+    <span class="fs-2">Stash Nmae: {{ stash_name }}</span>
 </button>
 
 <div class="collapse" id="current-stash">
@@ -75,8 +75,9 @@
         </table>
     </div>
 </div>
-<button class="btn-primary" type="submit" name="add-parts-to-stash" id="add-parts-to-stash">Add Parts to Stash</button>
+<button class="btn-primary" type="submit" name="actiom" value="add-parts-to-stash">Add Parts to Stash</button>
+<button class="btn-danger" type="submit" name="action" value="remove-part-from-stash">Add Parts to Stash</button>
 <button type="reset" class="btn-secondary">Clear</button>
-<a href="{{ url_for('main.index') }}" class="btn-dark">Back</a>
+<a href="{{ url_for('main.index') }}" class="btn-info">Back</a>
 </form>
 {% endblock %}
